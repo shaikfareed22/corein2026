@@ -642,8 +642,10 @@
     <string name="nm_welcome_feat_reach_sub">Mac, Windows, Linux 컴퓨터에 FOMO Desktop을 설치하고 같은 계정으로 로그인하면 휴대전화에서 일을 맡길 수 있습니다</string>
     <string name="nm_welcome_notice">FOMO는 비영리 오픈 소스 커뮤니티 프로젝트입니다: 영원히 무료. 모델에는 개발자가 부담하는 무료 사용량이 딸려 있고, 그다음은 내 키입니다. 아무것도 팔지 않습니다. 릴레이가 보관하는 것은 개인정보 처리방침에 있고, 설정 → 데이터 관리는 내 것입니다.</string>
     <string name="nm_welcome_hands_title">휴대전화를 쓰게 허용</string>
-    <string name="nm_welcome_hands_sub">권한 두 개만 있으면 앱을 열고, 탭하고, 대신 입력할 수 있습니다. 각 단계와 중지 버튼이 있는 캡슐이 화면에 머뭅니다. 로그인, 비밀번호, 인증 코드는 항상 직접 합니다.</string>
-    <string name="nm_welcome_hands_turn_on">켜기</string>
+    <string name="nm_welcome_hands_sub">각 스위치는 허용할 수 있는 Android 화면을 엽니다. 각 단계와 중지 버튼이 있는 캡슐이 화면에 머뭅니다. 로그인, 비밀번호, 인증 코드는 항상 직접 합니다.</string>
+    <string name="nm_setup_access_restricted">제한된 설정 허용</string>
+    <string name="nm_setup_access_restricted_sub">앱 정보를 엽니다. 오른쪽 위의 ⋮ 를 누른 다음 제한된 설정 허용을 선택하세요. ⋮ 가 없으면 아래 접근성 스위치를 한 번 시도한 뒤 돌아오세요.</string>
+    <string name="nm_setup_access_restricted_visited">허용되었는지 Android가 앱에 알려 주지 않습니다. 다음으로 접근성을 켜세요. 여전히 차단되면 이것을 다시 여세요.</string>
     <string name="nm_welcome_skip">지금은 건너뛰기</string>
     <string name="nm_welcome_hands_fine_print">나머지는 이것 없이도 모두 작동합니다. 원할 때 설정 → 손에서 켤 수 있습니다.</string>
     <string name="nm_welcome_meet_fine_print">되돌릴 수 없는 일(삭제, 전송, 결제) 앞에서는 멈추고 먼저 묻습니다.</string>

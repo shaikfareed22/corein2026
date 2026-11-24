@@ -74,4 +74,18 @@ class FirstRunSetupTest {
         assertEquals(1, FirstRunSetup.dot(Stage.HANDS))
         assertEquals(2, FirstRunSetup.dot(Stage.MEET))
     }
+
+    @Test
+    fun `the restricted settings switch shows only where Android may refuse the accessibility toggle`() {
+        // Before Android 13 there is no such gate, whatever the install.
+        assertFalse(FirstRunSetup.restrictedRowShown(sdk = 32, flagged = true, installer = null))
+        // Android 13 cannot say how the app was installed: every install but Google Play's.
+        assertTrue(FirstRunSetup.restrictedRowShown(sdk = 33, flagged = false, installer = null))
+        assertTrue(FirstRunSetup.restrictedRowShown(sdk = 33, flagged = false, installer = "com.android.chrome"))
+        assertFalse(FirstRunSetup.restrictedRowShown(sdk = 33, flagged = false, installer = FirstRunSetup.PLAY_INSTALLER))
+        // From Android 14 the install source is readable, and it alone decides.
+        assertTrue(FirstRunSetup.restrictedRowShown(sdk = 34, flagged = true, installer = "com.android.chrome"))
+        assertFalse(FirstRunSetup.restrictedRowShown(sdk = 34, flagged = false, installer = null))
+        assertFalse(FirstRunSetup.restrictedRowShown(sdk = 35, flagged = false, installer = FirstRunSetup.PLAY_INSTALLER))
+    }
 }

@@ -631,8 +631,10 @@
     <string name="nm_welcome_feat_reach_sub">Install FOMO Desktop on a Mac, Windows or Linux machine, sign in with the same account, and give it work from the phone</string>
     <string name="nm_welcome_notice">FOMO is a non-profit open-source community project: free, forever. The model comes with a free allowance paid by the developer; after that, your own key. Nothing is sold; what the relay keeps is in the privacy policy, and Settings → Data controls is yours.</string>
     <string name="nm_welcome_hands_title">Let it use your phone</string>
-    <string name="nm_welcome_hands_sub">With two permissions it can open apps, tap and type for you. A capsule with each step and a Stop button stays on screen; logins, passwords and codes are always yours.</string>
-    <string name="nm_welcome_hands_turn_on">Turn on</string>
+    <string name="nm_welcome_hands_sub">Each switch opens the Android page where you allow it. A capsule with each step and a Stop button stays on screen; logins, passwords and codes are always yours.</string>
+    <string name="nm_setup_access_restricted">Allow restricted settings</string>
+    <string name="nm_setup_access_restricted_sub">Opens App info. Tap ⋮ at the top right, then Allow restricted settings. If ⋮ is missing, try the Accessibility switch below once, then come back.</string>
+    <string name="nm_setup_access_restricted_visited">Android does not tell the app whether this was allowed. Turn on Accessibility next; if it is still blocked, open this again.</string>
     <string name="nm_welcome_skip">Skip for now</string>
     <string name="nm_welcome_hands_fine_print">Everything else works without these. They live under Settings → Hands whenever you want them.</string>
     <string name="nm_welcome_meet_fine_print">Before anything it cannot take back (deleting, sending, paying) it stops and asks you first.</string>

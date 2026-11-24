@@ -35,7 +35,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.Accessibility
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.CloudQueue
@@ -45,7 +44,10 @@ import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.LockOpen
+import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -55,15 +57,20 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -84,6 +91,8 @@ import androidx.lifecycle.Lifecycle
 import kotlinx.coroutines.launch
 import androidx.lifecycle.LifecycleEventObserver
 import com.openminis.app.R
+import com.openminis.app.accessibility.RestrictedSettingsManager
+import com.openminis.app.offload.ShizukuManager
 import io.github.nanomuse.cloud.NanoMuseCloud
 import io.github.nanomuse.hands.Hands
 import io.github.nanomuse.ui.avatar.AgentAvatarDisc
@@ -99,9 +108,10 @@ import io.github.nanomuse.ui.home.MuseTones
  *    model in one go); *I have my own API key* is the other, OpenMinis' provider screen.
  * 2. **Models** — only on the own-key path, when the provider has no model group yet
  *    (`OnboardingModelSelectionScreen`); skippable.
- * 3. **Hands** — the two permissions the phone needs before the agent can use its apps
- *    (accessibility, drawing over other apps). Asked once, up front, and skippable: everything
- *    else works without them, and *Settings → Hands* has them later.
+ * 3. **Hands** — one switch for each thing that lets the agent use the phone's apps: allowing
+ *    restricted settings (a sideloaded install on Android 13+), the accessibility service,
+ *    drawing over other apps, Shizuku, and Hands itself. Asked once, up front, and skippable:
+ *    everything else works without them, and Settings has each of them later.
  * 4. **Meet the agent** — the hand-off into the first conversation.
  *
  * [io.github.nanomuse.ui.home.NanoMuseHome] shows this instead of the chat until the app has a
@@ -164,6 +174,21 @@ object FirstRunSetup {
         !hasGroups && !modelsSkipped -> Stage.MODELS
         !handsSeen && handsPossible -> Stage.HANDS
         else -> Stage.MEET
+    }
+
+    /** Google Play's package: an install it made is never flagged as restricted. */
+    const val PLAY_INSTALLER = "com.android.vending"
+
+    /**
+     * Whether the page shows the *Allow restricted settings* switch. Android 13 began refusing
+     * the accessibility toggle to an app installed from a downloaded file. From Android 14 the
+     * app can read how it was installed ([flagged], `RestrictedSettingsManager.isRestricted`);
+     * on Android 13 it cannot, so the row shows for every install Google Play did not make.
+     */
+    fun restrictedRowShown(sdk: Int, flagged: Boolean, installer: String?): Boolean = when {
+        sdk < Build.VERSION_CODES.TIRAMISU -> false
+        sdk >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> flagged
+        else -> installer != PLAY_INSTALLER
     }
 
     /** The dot that lights for a stage: account · phone · meet (the model pages fold into the first). */
@@ -402,9 +427,13 @@ private fun ModelsPage(onSelectModels: () -> Unit, onSkip: () -> Unit) {
 }
 
 /**
- * The two permissions Hands needs, up front and skippable. Each row shows where it stands and
- * opens the right settings page; the state is re-read when the user comes back. *Continue* with
- * both in place also flips the Hands switch on, so the agent can use the phone straight away.
+ * What lets the agent use the phone, one switch each, up front and skippable. A switch that
+ * Android owns opens the page where the person allows it, and shows what Android reports when
+ * they come back; the Hands switch is the app's own. In order: allowing restricted settings
+ * (only where Android may be refusing the accessibility toggle), the accessibility service,
+ * drawing over other apps, Shizuku, Hands. With accessibility and the overlay both allowed, the
+ * Hands switch is turned on once, so the agent can use the phone straight away; it can be
+ * switched back off here.
  */
 @Composable
 private fun HandsPage(onDone: () -> Unit) {
@@ -412,7 +441,9 @@ private fun HandsPage(onDone: () -> Unit) {
     var tick by remember { mutableIntStateOf(0) }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {
-        val obs = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_RESUME) tick++ }
+        val obs = LifecycleEventObserver { _, e ->
+            if (e == Lifecycle.Event.ON_RESUME) { ShizukuManager.refresh(); tick++ }
+        }
         owner.lifecycle.addObserver(obs)
         onDispose { owner.lifecycle.removeObserver(obs) }
     }
@@ -421,38 +452,91 @@ private fun HandsPage(onDone: () -> Unit) {
     // Play policy: the disclosure dialog first, Settings → Accessibility only from its consent button.
     val openAccessibility = io.github.nanomuse.ui.hands.rememberHandsAccessibilityOpener()
 
+    // Android never tells an app whether restricted settings were allowed. The switch is on for
+    // certain once the accessibility service runs; before that it is on after a visit to App
+    // info, and the line under it says the app cannot know.
+    val restrictedShown = remember(tick) {
+        FirstRunSetup.restrictedRowShown(
+            Build.VERSION.SDK_INT,
+            RestrictedSettingsManager.isRestricted(context),
+            installerOf(context),
+        )
+    }
+    var restrictedVisited by rememberSaveable { mutableStateOf(false) }
+
+    val shizuku by ShizukuManager.snapshot.collectAsState()
+    val handsOn by remember(context) { Hands.enabledFlow(context) }.collectAsState(initial = Hands.enabled(context))
+    var handsAutoOn by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(allSet) {
+        if (allSet && !handsAutoOn) { handsAutoOn = true; Hands.setEnabled(context, true) }
+    }
+
     Page(
         hero = { io.github.nanomuse.ui.muse.NmBrandMark(size = 104.dp) }, // the permission ask carries the app's mark, as the sign-in does (#224.6)
         title = stringResource(R.string.nm_welcome_hands_title),
         subtitle = stringResource(R.string.nm_welcome_hands_sub),
-        primaryLabel = if (allSet) stringResource(R.string.nm_setup_continue) else stringResource(R.string.nm_welcome_hands_turn_on),
-        onPrimary = {
-            when {
-                allSet -> { Hands.setEnabled(context, true); onDone() }
-                !readiness.serviceOn -> openAccessibility()
-                else -> openOverlaySettings(context)
-            }
-        },
+        primaryLabel = stringResource(R.string.nm_setup_continue),
+        onPrimary = onDone,
         secondaryLabel = if (allSet) null else stringResource(R.string.nm_welcome_skip),
         onSecondary = onDone,
         finePrint = stringResource(R.string.nm_welcome_hands_fine_print),
     ) {
-        PermissionRow(
+        if (restrictedShown) {
+            AccessRow(
+                icon = Icons.Outlined.LockOpen,
+                title = stringResource(R.string.nm_setup_access_restricted),
+                subtitle = stringResource(
+                    if (restrictedVisited && !readiness.serviceOn) R.string.nm_setup_access_restricted_visited
+                    else R.string.nm_setup_access_restricted_sub,
+                ),
+                checked = readiness.serviceOn || restrictedVisited,
+                onToggle = { restrictedVisited = true; openAppInfo(context) },
+            )
+            Spacer(Modifier.height(10.dp))
+        }
+        AccessRow(
             icon = Icons.Outlined.Accessibility,
             title = stringResource(R.string.nm_hands_need_a11y),
             subtitle = stringResource(R.string.nm_hands_need_a11y_fix),
-            ok = readiness.serviceOn,
-            okLabel = stringResource(R.string.nm_hands_need_on),
-            onFix = openAccessibility,
+            checked = readiness.serviceOn,
+            onToggle = openAccessibility,
         )
         Spacer(Modifier.height(10.dp))
-        PermissionRow(
+        AccessRow(
             icon = Icons.Outlined.Layers,
             title = stringResource(R.string.nm_hands_need_overlay),
             subtitle = stringResource(R.string.nm_hands_need_overlay_fix),
-            ok = readiness.overlayOk,
-            okLabel = stringResource(R.string.nm_hands_need_granted),
-            onFix = { openOverlaySettings(context) },
+            checked = readiness.overlayOk,
+            onToggle = { openOverlaySettings(context) },
+        )
+        Spacer(Modifier.height(10.dp))
+        AccessRow(
+            icon = Icons.Outlined.Terminal,
+            title = stringResource(R.string.shizuku_title),
+            subtitle = stringResource(
+                when (shizuku.state) {
+                    ShizukuManager.State.NOT_INSTALLED -> R.string.shizuku_state_not_installed_subtitle
+                    ShizukuManager.State.NOT_RUNNING -> R.string.shizuku_state_not_running_subtitle
+                    ShizukuManager.State.NEED_PERMISSION -> R.string.shizuku_state_need_permission_subtitle
+                    ShizukuManager.State.READY -> R.string.shizuku_state_ready
+                },
+            ),
+            checked = shizuku.state == ShizukuManager.State.READY,
+            onToggle = { shizukuNextStep(context, shizuku.state) },
+        )
+        Spacer(Modifier.height(10.dp))
+        AccessRow(
+            icon = Icons.Outlined.PhoneAndroid,
+            title = stringResource(R.string.nm_hands_switch),
+            subtitle = stringResource(
+                when {
+                    handsOn && readiness.ready -> R.string.nm_hands_status_ready
+                    handsOn -> R.string.nm_hands_status_missing
+                    else -> R.string.nm_hands_status_off
+                },
+            ),
+            checked = handsOn,
+            onToggle = { Hands.setEnabled(context, !handsOn) },
         )
     }
 }
@@ -611,19 +695,22 @@ private fun FeatureRow(icon: ImageVector, title: String, subtitle: String) {
     }
 }
 
-/** A permission with where it stands: a green tick and its state, or a *Set up* pill. */
+/**
+ * One switch of the Hands page. [checked] is what the phone reports, never what was tapped:
+ * for a permission Android owns, [onToggle] opens the page where it is allowed and the switch
+ * moves when the person comes back with it granted.
+ */
 @Composable
-private fun PermissionRow(icon: ImageVector, title: String, subtitle: String, ok: Boolean, okLabel: String, onFix: () -> Unit) {
+private fun AccessRow(icon: ImageVector, title: String, subtitle: String, checked: Boolean, onToggle: () -> Unit) {
     val onSurface = MaterialTheme.colorScheme.onSurface
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Surface(
-        onClick = onFix,
-        enabled = !ok,
+        onClick = onToggle,
         shape = RoundedCornerShape(16.dp),
         color = MuseTones.fill,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
             Icon(icon, contentDescription = null, tint = onSurface, modifier = Modifier.size(22.dp))
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -631,18 +718,11 @@ private fun PermissionRow(icon: ImageVector, title: String, subtitle: String, ok
                 Text(subtitle, fontSize = 13.sp, lineHeight = 17.sp, color = muted)
             }
             Spacer(Modifier.width(10.dp))
-            if (ok) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        modifier = Modifier.size(20.dp).clip(CircleShape).background(Color(0xFF2E9E5B)),
-                        contentAlignment = Alignment.Center,
-                    ) { Icon(Icons.Filled.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(13.dp)) }
-                    Spacer(Modifier.width(6.dp))
-                    Text(okLabel, fontSize = 13.sp, color = muted)
-                }
-            } else {
-                Text(stringResource(R.string.nm_hands_need_set_up), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = MuseTones.action)
-            }
+            Switch(
+                checked = checked,
+                onCheckedChange = { onToggle() },
+                colors = SwitchDefaults.colors(checkedTrackColor = MuseTones.action, checkedThumbColor = Color.White),
+            )
         }
     }
 }
@@ -679,3 +759,34 @@ private fun openOverlaySettings(context: Context) {
         runCatching { context.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
 }
+
+/** This app's own App info page, where the ⋮ menu holds *Allow restricted settings*. */
+private fun openAppInfo(context: Context) {
+    try {
+        context.startActivity(
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
+    } catch (_: Throwable) {
+        runCatching { context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    }
+}
+
+/**
+ * What the Shizuku switch does from each state: the install page, the manager app (it starts
+ * the service, and it is where a grant is taken back), or the permission dialog.
+ */
+private fun shizukuNextStep(context: Context, state: ShizukuManager.State) {
+    when (state) {
+        ShizukuManager.State.NOT_INSTALLED -> ShizukuManager.openInstallPage(context)
+        ShizukuManager.State.NOT_RUNNING, ShizukuManager.State.READY -> ShizukuManager.openShizukuApp(context)
+        ShizukuManager.State.NEED_PERMISSION -> {
+            val asked = ShizukuManager.requestPermission()
+            if (!asked) ShizukuManager.openShizukuApp(context)
+        }
+    }
+}
+
+/** The package that installed this app, where Android says (11 and later); null otherwise. */
+private fun installerOf(context: Context): String? =
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) null
+    else runCatching { context.packageManager.getInstallSourceInfo(context.packageName).installingPackageName }.getOrNull()

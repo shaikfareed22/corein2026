@@ -651,8 +651,10 @@
     <string name="nm_welcome_feat_reach_sub">Zainstaluj FOMO Desktop na komputerze z Mac, Windows lub Linux, zaloguj się na to samo konto i zlecaj mu pracę z telefonu</string>
     <string name="nm_welcome_notice">FOMO to niekomercyjny, otwartoźródłowy projekt społeczności: darmowy, na zawsze. Model ma darmowy limit opłacany przez dewelopera; potem twój własny klucz. Nic nie jest sprzedawane; co przechowuje relay, opisuje polityka prywatności, a Ustawienia → Kontrola danych należy do ciebie.</string>
     <string name="nm_welcome_hands_title">Pozwól mu używać twojego telefonu</string>
-    <string name="nm_welcome_hands_sub">Z dwoma uprawnieniami może otwierać aplikacje, dotykać i pisać za ciebie. Kapsuła z każdym krokiem i przyciskiem Stop zostaje na ekranie; logowania, hasła i kody zawsze należą do ciebie.</string>
-    <string name="nm_welcome_hands_turn_on">Włącz</string>
+    <string name="nm_welcome_hands_sub">Każdy przełącznik otwiera stronę Androida, na której na to zezwalasz. Kapsuła z każdym krokiem i przyciskiem Stop zostaje na ekranie; logowania, hasła i kody zawsze należą do ciebie.</string>
+    <string name="nm_setup_access_restricted">Zezwól na ustawienia z ograniczeniami</string>
+    <string name="nm_setup_access_restricted_sub">Otwiera Informacje o aplikacji. Dotknij ⋮ w prawym górnym rogu, a potem Zezwól na ustawienia z ograniczeniami. Jeśli nie ma ⋮, spróbuj raz przełącznika Ułatwienia dostępu poniżej i wróć.</string>
+    <string name="nm_setup_access_restricted_visited">Android nie informuje aplikacji, czy na to zezwolono. Włącz teraz Ułatwienia dostępu; jeśli nadal są zablokowane, otwórz to ponownie.</string>
     <string name="nm_welcome_skip">Pomiń na razie</string>
     <string name="nm_welcome_hands_fine_print">Wszystko inne działa bez nich. Znajdziesz je w Ustawienia → Ręce, kiedy zechcesz.</string>
     <string name="nm_welcome_meet_fine_print">Przed wszystkim, czego nie da się cofnąć (usuwaniem, wysyłaniem, płaceniem) zatrzymuje się i najpierw pyta ciebie.</string>

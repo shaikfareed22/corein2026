@@ -648,8 +648,10 @@
     <string name="nm_welcome_feat_reach_sub">Instalează FOMO Desktop pe un Mac, un Windows sau un Linux, conectează-te cu același cont și dă-i de lucru de pe telefon</string>
     <string name="nm_welcome_notice">FOMO este un proiect comunitar open source, nonprofit: gratuit, pentru totdeauna. Modelul vine cu un credit gratuit plătit de dezvoltator; după aceea, propria ta cheie. Nimic nu se vinde; ce păstrează relay-ul e în politica de confidențialitate, iar Setări → Controlul datelor e al tău.</string>
     <string name="nm_welcome_hands_title">Lasă-l să-ți folosească telefonul</string>
-    <string name="nm_welcome_hands_sub">Cu două permisiuni poate deschide aplicații, atinge și tasta pentru tine. O capsulă cu fiecare pas și un buton Stop rămâne pe ecran; autentificările, parolele și codurile sunt întotdeauna ale tale.</string>
-    <string name="nm_welcome_hands_turn_on">Pornește</string>
+    <string name="nm_welcome_hands_sub">Fiecare comutator deschide pagina Android unde îl permiți. O capsulă cu fiecare pas și un buton Stop rămâne pe ecran; autentificările, parolele și codurile sunt întotdeauna ale tale.</string>
+    <string name="nm_setup_access_restricted">Permite setările restricționate</string>
+    <string name="nm_setup_access_restricted_sub">Deschide Informații despre aplicație. Atinge ⋮ în dreapta sus, apoi Permite setările restricționate. Dacă ⋮ lipsește, încearcă o dată comutatorul Accesibilitate de mai jos, apoi revino.</string>
+    <string name="nm_setup_access_restricted_visited">Android nu îi spune aplicației dacă acest lucru a fost permis. Pornește apoi Accesibilitatea; dacă este încă blocată, deschide din nou aceasta.</string>
     <string name="nm_welcome_skip">Sari peste deocamdată</string>
     <string name="nm_welcome_hands_fine_print">Tot restul merge și fără ele. Le găsești sub Setări → Mâini oricând le vrei.</string>
     <string name="nm_welcome_meet_fine_print">Înainte de orice nu poate fi anulat (ștergere, trimitere, plată) se oprește și te întreabă mai întâi.</string>

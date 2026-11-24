@@ -645,8 +645,10 @@
     <string name="nm_welcome_feat_reach_sub">Bir Mac, Windows ya da Linux makinesine FOMO Desktop kur, aynı hesapla oturum aç ve ona telefondan iş ver</string>
     <string name="nm_welcome_notice">FOMO kâr amacı gütmeyen, açık kaynaklı bir topluluk projesidir: ücretsiz, sonsuza kadar. Model, geliştiricinin ödediği ücretsiz bir kotayla gelir; sonrasında kendi anahtarın. Hiçbir şey satılmaz; relay’in neyi tuttuğu gizlilik politikasında yazar ve Ayarlar → Veri denetimleri senindir.</string>
     <string name="nm_welcome_hands_title">Telefonunu kullanmasına izin ver</string>
-    <string name="nm_welcome_hands_sub">İki izinle senin için uygulama açabilir, dokunabilir ve yazabilir. Her adımı ve bir Durdur düğmesini gösteren bir kapsül ekranda kalır; oturum açma, parolalar ve kodlar her zaman sana aittir.</string>
-    <string name="nm_welcome_hands_turn_on">Aç</string>
+    <string name="nm_welcome_hands_sub">Her anahtar, izin verdiğin Android sayfasını açar. Her adımı ve bir Durdur düğmesini gösteren bir kapsül ekranda kalır; oturum açma, parolalar ve kodlar her zaman sana aittir.</string>
+    <string name="nm_setup_access_restricted">Kısıtlanmış ayarlara izin ver</string>
+    <string name="nm_setup_access_restricted_sub">Uygulama bilgisini açar. Sağ üstteki ⋮ simgesine, ardından Kısıtlanmış ayarlara izin ver seçeneğine dokun. ⋮ yoksa aşağıdaki Erişilebilirlik anahtarını bir kez dene, sonra geri dön.</string>
+    <string name="nm_setup_access_restricted_visited">Android, buna izin verilip verilmediğini uygulamaya bildirmez. Sırada Erişilebilirliği aç; hâlâ engelliyse bunu yeniden aç.</string>
     <string name="nm_welcome_skip">Şimdilik atla</string>
     <string name="nm_welcome_hands_fine_print">Geri kalan her şey bunlar olmadan da çalışır. İstediğinde Ayarlar → Eller altındalar.</string>
     <string name="nm_welcome_meet_fine_print">Geri alamayacağı her şeyden önce (silme, gönderme, ödeme) durur ve önce sana sorar.</string>

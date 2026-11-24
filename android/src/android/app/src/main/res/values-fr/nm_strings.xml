@@ -646,8 +646,10 @@
     <string name="nm_welcome_feat_reach_sub">Installez FOMO Desktop sur un Mac, un PC Windows ou Linux, connectez-vous avec le même compte et donnez-lui du travail depuis le téléphone</string>
     <string name="nm_welcome_notice">FOMO est un projet communautaire open source sans but lucratif : gratuit, pour toujours. Le modèle vient avec un crédit gratuit payé par le développeur ; ensuite, votre propre clé. Rien n’est vendu ; ce que le relais conserve est dans la politique de confidentialité, et Réglages → Contrôle des données vous appartient.</string>
     <string name="nm_welcome_hands_title">Laissez-le utiliser votre téléphone</string>
-    <string name="nm_welcome_hands_sub">Avec deux permissions, il peut ouvrir des apps, toucher et saisir pour vous. Une capsule avec chaque étape et un bouton Stop reste à l’écran ; les connexions, mots de passe et codes restent toujours à vous.</string>
-    <string name="nm_welcome_hands_turn_on">Activer</string>
+    <string name="nm_welcome_hands_sub">Chaque interrupteur ouvre la page Android où vous l’autorisez. Une capsule avec chaque étape et un bouton Stop reste à l’écran ; les connexions, mots de passe et codes restent toujours à vous.</string>
+    <string name="nm_setup_access_restricted">Autoriser les paramètres restreints</string>
+    <string name="nm_setup_access_restricted_sub">Ouvre les infos de l’application. Touchez ⋮ en haut à droite, puis Autoriser les paramètres restreints. Si ⋮ est absent, essayez une fois l’interrupteur Accessibilité ci-dessous, puis revenez.</string>
+    <string name="nm_setup_access_restricted_visited">Android n’indique pas à l’application si cela a été autorisé. Activez ensuite l’Accessibilité ; si elle est encore bloquée, rouvrez ceci.</string>
     <string name="nm_welcome_skip">Passer pour l’instant</string>
     <string name="nm_welcome_hands_fine_print">Tout le reste fonctionne sans. Elles se trouvent sous Réglages → Mains quand vous les voulez.</string>
     <string name="nm_welcome_meet_fine_print">Avant tout ce qu’il ne peut pas défaire (supprimer, envoyer, payer) il s’arrête et vous demande d’abord.</string>

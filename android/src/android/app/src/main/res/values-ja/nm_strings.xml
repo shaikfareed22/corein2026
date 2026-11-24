@@ -642,8 +642,10 @@
     <string name="nm_welcome_feat_reach_sub">Mac、Windows、Linux のマシンに FOMO Desktop を入れて同じアカウントでサインインすれば、スマートフォンから仕事を任せられます</string>
     <string name="nm_welcome_notice">FOMO は非営利のオープンソースコミュニティプロジェクトです：ずっと無料です。モデルには開発者が負担する無料枠が付き、その後は自分のキーを使います。何も売りません。リレーが保持するものはプライバシーポリシーに書かれ、設定 → データ管理はあなたのものです。</string>
     <string name="nm_welcome_hands_title">スマートフォンを使わせる</string>
-    <string name="nm_welcome_hands_sub">2 つの権限で、アプリを開き、タップし、入力を代わりに行えます。各ステップと停止ボタンの付いたカプセルが画面に残ります。ログイン、パスワード、コードは常にあなたのものです。</string>
-    <string name="nm_welcome_hands_turn_on">オンにする</string>
+    <string name="nm_welcome_hands_sub">各スイッチは、許可を行う Android の画面を開きます。各ステップと停止ボタンの付いたカプセルが画面に残ります。ログイン、パスワード、コードは常にあなたのものです。</string>
+    <string name="nm_setup_access_restricted">制限付き設定を許可</string>
+    <string name="nm_setup_access_restricted_sub">アプリ情報を開きます。右上の ⋮ をタップし、「制限付き設定を許可」を選びます。⋮ がない場合は、下のユーザー補助スイッチを一度試してから戻ってください。</string>
+    <string name="nm_setup_access_restricted_visited">許可されたかどうかを Android はアプリに知らせません。次にユーザー補助をオンにしてください。まだブロックされる場合は、もう一度これを開きます。</string>
     <string name="nm_welcome_skip">今はスキップ</string>
     <string name="nm_welcome_hands_fine_print">これらがなくてもほかの機能はすべて使えます。必要になったら設定 → ハンズにあります。</string>
     <string name="nm_welcome_meet_fine_print">取り消せない操作（削除、送信、支払い）の前には、立ち止まってまずあなたに確認します。</string>

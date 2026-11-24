@@ -645,8 +645,10 @@
     <string name="nm_welcome_feat_reach_sub">Instala FOMO Desktop en un equipo Mac, Windows o Linux, inicia sesión con la misma cuenta y dale trabajo desde el teléfono</string>
     <string name="nm_welcome_notice">FOMO es un proyecto comunitario de código abierto y sin ánimo de lucro: gratuito, para siempre. El modelo viene con un saldo gratuito que paga el desarrollador; después, tu propia clave. No se vende nada; lo que guarda el relay está en la política de privacidad, y Ajustes → Control de datos es tuyo.</string>
     <string name="nm_welcome_hands_title">Deja que use tu teléfono</string>
-    <string name="nm_welcome_hands_sub">Con dos permisos puede abrir apps, tocar y escribir por ti. Una cápsula con cada paso y un botón de Parar se queda en pantalla; los inicios de sesión, contraseñas y códigos siempre son tuyos.</string>
-    <string name="nm_welcome_hands_turn_on">Activar</string>
+    <string name="nm_welcome_hands_sub">Cada interruptor abre la página de Android donde lo permites. Una cápsula con cada paso y un botón de Parar se queda en pantalla; los inicios de sesión, contraseñas y códigos siempre son tuyos.</string>
+    <string name="nm_setup_access_restricted">Permitir ajustes restringidos</string>
+    <string name="nm_setup_access_restricted_sub">Abre Información de la app. Toca ⋮ arriba a la derecha y luego Permitir ajustes restringidos. Si no aparece ⋮, prueba una vez el interruptor de Accesibilidad de abajo y vuelve.</string>
+    <string name="nm_setup_access_restricted_visited">Android no le dice a la app si esto se permitió. Activa Accesibilidad a continuación; si sigue bloqueada, abre esto de nuevo.</string>
     <string name="nm_welcome_skip">Saltar por ahora</string>
     <string name="nm_welcome_hands_fine_print">Todo lo demás funciona sin esto. Lo encuentras en Ajustes → Manos cuando lo quieras.</string>
     <string name="nm_welcome_meet_fine_print">Antes de cualquier cosa que no pueda deshacer (eliminar, enviar, pagar) se detiene y te pregunta primero.</string>

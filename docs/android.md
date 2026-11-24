@@ -73,8 +73,17 @@ update*) and offers the download.
    Choose one under Settings › Models.* A phone with a key of
    its own works signed out: the welcome page offers *Use your own API key instead*. Running
    everything yourself with no account at all is the runtime's `cloud.required = false`.
-4. Optional: the two permissions that let the agent use your phone's apps (skippable and
-   revocable). *Settings → Hands* keeps its row for the screen model, which opens the same
+4. Optional: a page of switches for what lets the agent use your phone's apps (skippable and
+   revocable). Each switch opens the Android page where you allow it and shows what Android
+   reports when you come back: *Allow restricted settings* (App info, then ⋮ at the top right;
+   shown only for an install Android may be holding back, a downloaded APK on Android 13 or
+   newer), *Accessibility service* (after the disclosure, the accessibility settings, where
+   you turn on FOMO under the installed apps), *Display over other apps*, *Shizuku* (its
+   install page, its manager app or its permission dialog, whichever is next) and *Let the
+   agent use the screen*, which is the Hands switch itself and comes on once accessibility and
+   the overlay are both allowed. Android does not tell an app whether restricted settings were
+   allowed, so that switch turns on when you come back from App info and the line under it
+   says to try Accessibility next. *Settings → Hands* keeps its row for the screen model, which opens the same
    picker; *More picture and clip options* at the foot of the Models page is the old *Image &
    video models* page (typing a model name, what stops without each model, re-checking which
    video models a key can use), also at `minis://settings/media`.

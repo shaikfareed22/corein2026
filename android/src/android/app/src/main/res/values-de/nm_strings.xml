@@ -645,8 +645,10 @@
     <string name="nm_welcome_feat_reach_sub">Installiere FOMO Desktop auf einem Mac, Windows- oder Linux-Rechner, melde dich mit demselben Konto an und gib ihm Arbeit vom Telefon aus</string>
     <string name="nm_welcome_notice">FOMO ist ein gemeinnütziges quelloffenes Community-Projekt: kostenlos, für immer. Das Modell kommt mit einem kostenlosen Guthaben, bezahlt vom Entwickler; danach dein eigener Schlüssel. Nichts wird verkauft; was das Relay behält, steht in der Datenschutzerklärung, und Einstellungen → Datenkontrolle gehört dir.</string>
     <string name="nm_welcome_hands_title">Lass ihn dein Telefon nutzen</string>
-    <string name="nm_welcome_hands_sub">Mit zwei Berechtigungen kann er Apps öffnen, für dich tippen und eingeben. Eine Kapsel mit jedem Schritt und einem Stopp-Knopf bleibt auf dem Bildschirm; Logins, Passwörter und Codes bleiben immer bei dir.</string>
-    <string name="nm_welcome_hands_turn_on">Einschalten</string>
+    <string name="nm_welcome_hands_sub">Jeder Schalter öffnet die Android-Seite, auf der du es erlaubst. Eine Kapsel mit jedem Schritt und einem Stopp-Knopf bleibt auf dem Bildschirm; Logins, Passwörter und Codes bleiben immer bei dir.</string>
+    <string name="nm_setup_access_restricted">Eingeschränkte Einstellungen zulassen</string>
+    <string name="nm_setup_access_restricted_sub">Öffnet die App-Info. Tippe oben rechts auf ⋮ und dann auf „Eingeschränkte Einstellungen zulassen“. Fehlt ⋮, probiere einmal den Schalter Bedienungshilfen darunter und komm dann zurück.</string>
+    <string name="nm_setup_access_restricted_visited">Android teilt der App nicht mit, ob das erlaubt wurde. Schalte als Nächstes die Bedienungshilfen ein; ist es noch gesperrt, öffne dies erneut.</string>
     <string name="nm_welcome_skip">Vorerst überspringen</string>
     <string name="nm_welcome_hands_fine_print">Alles andere funktioniert auch ohne. Sie stehen unter Einstellungen → Hände, wann immer du sie willst.</string>
     <string name="nm_welcome_meet_fine_print">Vor allem, was er nicht rückgängig machen kann (Löschen, Senden, Bezahlen) hält er an und fragt dich zuerst.</string>

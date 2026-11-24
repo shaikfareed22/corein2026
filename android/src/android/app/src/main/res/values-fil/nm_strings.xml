@@ -645,8 +645,10 @@
     <string name="nm_welcome_feat_reach_sub">I-install ang FOMO Desktop sa isang Mac, Windows o Linux machine, mag-sign in gamit ang parehong account, at bigyan ito ng trabaho mula sa telepono</string>
     <string name="nm_welcome_notice">Ang FOMO ay isang non-profit na open-source na proyekto ng komunidad: libre, habang-buhay. May kasamang libreng allowance ang modelo na binabayaran ng developer; pagkatapos niyon, ang sarili mong key. Walang ibinebenta; nasa patakaran sa privacy kung ano ang itinatago ng relay, at sa iyo ang Mga setting → Mga kontrol sa data.</string>
     <string name="nm_welcome_hands_title">Hayaan itong gamitin ang telepono mo</string>
-    <string name="nm_welcome_hands_sub">Sa dalawang pahintulot, kaya nitong magbukas ng mga app, mag-tap at mag-type para sa iyo. Nananatili sa screen ang isang capsule na may bawat hakbang at isang button na Itigil; laging sa iyo ang mga login, password at code.</string>
-    <string name="nm_welcome_hands_turn_on">I-on</string>
+    <string name="nm_welcome_hands_sub">Binubuksan ng bawat switch ang pahina ng Android kung saan mo ito pinapayagan. Nananatili sa screen ang isang capsule na may bawat hakbang at isang button na Itigil; laging sa iyo ang mga login, password at code.</string>
+    <string name="nm_setup_access_restricted">Payagan ang mga pinaghihigpitang setting</string>
+    <string name="nm_setup_access_restricted_sub">Binubuksan ang Impormasyon ng app. I-tap ang ⋮ sa kanang itaas, pagkatapos ay Payagan ang mga pinaghihigpitang setting. Kung walang ⋮, subukan nang isang beses ang switch ng Accessibility sa ibaba, saka bumalik.</string>
+    <string name="nm_setup_access_restricted_visited">Hindi sinasabi ng Android sa app kung pinayagan ito. I-on ang Accessibility pagkatapos; kung naka-block pa rin, buksan ito ulit.</string>
     <string name="nm_welcome_skip">Laktawan muna</string>
     <string name="nm_welcome_hands_fine_print">Gumagana ang lahat ng iba pa kahit wala ang mga ito. Nasa Mga setting → Mga kamay ang mga ito kapag gusto mo.</string>
     <string name="nm_welcome_meet_fine_print">Bago ang anumang hindi na nito mababawi (pagbura, pagpapadala, pagbabayad) humihinto ito at nagtatanong muna sa iyo.</string>

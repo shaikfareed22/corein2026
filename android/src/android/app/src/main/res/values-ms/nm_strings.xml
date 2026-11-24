@@ -642,8 +642,10 @@
     <string name="nm_welcome_feat_reach_sub">Pasang FOMO Desktop pada mesin Mac, Windows atau Linux, log masuk dengan akaun yang sama, dan beri ia kerja dari telefon</string>
     <string name="nm_welcome_notice">FOMO ialah projek komuniti sumber terbuka bukan untuk keuntungan: percuma, selamanya. Model datang dengan peruntukan percuma yang dibayar oleh pembangun; selepas itu, kunci anda sendiri. Tiada apa-apa dijual; apa yang disimpan relay ada dalam dasar privasi, dan Tetapan → Kawalan data adalah milik anda.</string>
     <string name="nm_welcome_hands_title">Benarkan ia menggunakan telefon anda</string>
-    <string name="nm_welcome_hands_sub">Dengan dua kebenaran, ia boleh membuka aplikasi, mengetik dan menaip untuk anda. Satu kapsul dengan setiap langkah dan butang Berhenti kekal di skrin; log masuk, kata laluan dan kod sentiasa milik anda.</string>
-    <string name="nm_welcome_hands_turn_on">Hidupkan</string>
+    <string name="nm_welcome_hands_sub">Setiap suis membuka halaman Android tempat anda membenarkannya. Satu kapsul dengan setiap langkah dan butang Berhenti kekal di skrin; log masuk, kata laluan dan kod sentiasa milik anda.</string>
+    <string name="nm_setup_access_restricted">Benarkan tetapan terhad</string>
+    <string name="nm_setup_access_restricted_sub">Membuka Maklumat aplikasi. Ketik ⋮ di bahagian atas kanan, kemudian Benarkan tetapan terhad. Jika ⋮ tiada, cuba suis Kebolehcapaian di bawah sekali, kemudian kembali.</string>
+    <string name="nm_setup_access_restricted_visited">Android tidak memberitahu aplikasi sama ada ini telah dibenarkan. Hidupkan Kebolehcapaian seterusnya; jika masih disekat, buka ini semula.</string>
     <string name="nm_welcome_skip">Langkau buat masa ini</string>
     <string name="nm_welcome_hands_fine_print">Semua yang lain berfungsi tanpa ini. Ia ada di bawah Tetapan → Tangan bila-bila anda mahu.</string>
     <string name="nm_welcome_meet_fine_print">Sebelum apa-apa yang tidak boleh ditarik balik (memadam, menghantar, membayar) ia berhenti dan bertanya kepada anda dahulu.</string>

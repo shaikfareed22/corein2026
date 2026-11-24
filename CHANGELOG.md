@@ -4,6 +4,10 @@ All notable changes to FOMO (called corein until 1.1.0; before the fork on 2026-
 
 ## [Unreleased]
 
+### Android
+
+- **The first run's Hands page has a switch for each thing the agent needs to use the phone.** After the sign-in, one page lists *Allow restricted settings* (opens App info, where ⋮ at the top right holds the item; shown only for a downloaded APK on Android 13 or newer), *Accessibility service* (the disclosure, then the accessibility settings), *Display over other apps*, *Shizuku* and the Hands switch itself. Each switch shows what Android reports when you come back, the page can still be skipped, and the Hands switch comes on by itself once accessibility and the overlay are both allowed. It replaced the two *Set up* rows and the *Turn on* button. Strings in all fourteen locales.
+
 ### Project
 
 - **The homepage at fomo.corein.in is black and white.** White with black text, black with white text on a device in dark mode, a black bar and footer that carry the logo as it is; the gradients, the coloured icon tiles and the scroll animations are gone, and the sentences and download links are the same. The main button on an Android phone pointed at a file name no release has (`corein-<version>-arm64.apk`); it now downloads `fomo-<version>-arm64.apk`.
