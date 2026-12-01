@@ -30,7 +30,7 @@ body:
     id: version
     attributes:
       label: FOMO version
-      description: "Settings → About, e.g. 1.2.2 (52)"
+      description: "Settings → About, e.g. 1.2.3 (53)"
     validations:
       required: true
   - type: input

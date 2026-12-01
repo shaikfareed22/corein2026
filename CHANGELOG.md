@@ -4,6 +4,10 @@ All notable changes to FOMO (called corein until 1.1.0; before the fork on 2026-
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-02 · Threshold
+
+The Android app asks for what the hands need on one page of switches, at the first run and again on each open while the permissions are still missing. The relay stays at 0.27.0.
+
 ### Android
 
 - **The first run's Hands page has a switch for each thing the agent needs to use the phone.** After the sign-in, one page lists *Allow restricted settings* (opens App info, where ⋮ at the top right holds the item; shown only for a downloaded APK on Android 13 or newer), *Accessibility service* (the disclosure, then the accessibility settings), *Display over other apps*, *Shizuku* and the Hands switch itself. Each switch shows what Android reports when you come back, the page can still be skipped, and the Hands switch comes on by itself once accessibility and the overlay are both allowed. It replaced the two *Set up* rows and the *Turn on* button. Strings in all fourteen locales.

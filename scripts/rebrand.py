@@ -48,8 +48,8 @@ IOS = ROOT / "android" / "src" / "ios"
 
 APP_ID = "com.corein.app"
 NAME = "FOMO"
-VERSION_NAME = "1.2.2"
-VERSION_CODE = 52
+VERSION_NAME = "1.2.3"
+VERSION_CODE = 53
 REPO = "shaikfareed22/corein2026"
 REPO_URL = f"https://github.com/{REPO}"
 PRIVACY_URL = f"{REPO_URL}/blob/main/docs/privacy.md"
