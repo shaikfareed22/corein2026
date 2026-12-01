@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from typing import Any
 
+import httpx
 import openai
 from openai import AsyncOpenAI
 from tenacity import (
@@ -253,7 +254,11 @@ class OpenAIResponsesLLM(BaseLLM):
                 final = getattr(event, "response", None)
             elif etype == "response.failed":
                 err = getattr(getattr(event, "response", None), "error", None)
-                raise openai.APIError(str(err or "response failed"), request=None, body=None)  # type: ignore[arg-type]
+                # the SDK reads the request's headers when it builds the error, so it gets one
+                # (Any: the SDK's own request class changed between its major versions)
+                base = str(getattr(self.client, "base_url", "") or "https://api.openai.com/v1/")
+                request: Any = httpx.Request("POST", base.rstrip("/") + "/responses")
+                raise openai.APIError(str(err or "response failed"), request=request, body=None)
         tail = think.flush()
         if tail:
             streamed.append(tail)

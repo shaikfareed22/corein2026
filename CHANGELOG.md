@@ -4,6 +4,10 @@ All notable changes to FOMO (called corein until 1.1.0; before the fork on 2026-
 
 ## [Unreleased]
 
+### Runtime
+
+- **A model response that failed mid-stream is reported as the failure it was.** On the Responses API path the runtime built the error without a request, which the OpenAI library's newest major version no longer accepts: the run ended with an internal error in place of the provider's message. The error now carries the request, and works with the older library as before.
+
 ## [1.2.3] - 2026-12-02 · Threshold
 
 The Android app asks for what the hands need on one page of switches, at the first run and again on each open while the permissions are still missing. The relay stays at 0.27.0.
