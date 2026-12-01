@@ -7,6 +7,7 @@ All notable changes to FOMO (called corein until 1.1.0; before the fork on 2026-
 ### Android
 
 - **The first run's Hands page has a switch for each thing the agent needs to use the phone.** After the sign-in, one page lists *Allow restricted settings* (opens App info, where ⋮ at the top right holds the item; shown only for a downloaded APK on Android 13 or newer), *Accessibility service* (the disclosure, then the accessibility settings), *Display over other apps*, *Shizuku* and the Hands switch itself. Each switch shows what Android reports when you come back, the page can still be skipped, and the Hands switch comes on by itself once accessibility and the overlay are both allowed. It replaced the two *Set up* rows and the *Turn on* button. Strings in all fourteen locales.
+- **The Hands page comes back when the app is opened and the permissions are still missing.** Each fresh open of the app starts on the same page of switches while the accessibility service or *Display over other apps* is not allowed, for an account that already had conversations too (the first run used to be the only place it appeared, and a sign-in that brought chats with it skipped it). *Skip for now* closes it until the next open; with both allowed it no longer appears.
 
 ### Project
 

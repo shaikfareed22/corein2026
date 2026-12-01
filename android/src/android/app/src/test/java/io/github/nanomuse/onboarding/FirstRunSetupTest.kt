@@ -76,6 +76,19 @@ class FirstRunSetupTest {
     }
 
     @Test
+    fun `an open starts on the Hands page while accessibility or the overlay is missing`() {
+        assertTrue(FirstRunSetup.accessPageDue(answeredThisRun = false, handsPossible = true, serviceOn = false, overlayOk = false))
+        assertTrue(FirstRunSetup.accessPageDue(answeredThisRun = false, handsPossible = true, serviceOn = true, overlayOk = false))
+        assertTrue(FirstRunSetup.accessPageDue(answeredThisRun = false, handsPossible = true, serviceOn = false, overlayOk = true))
+        // Both allowed: nothing to ask.
+        assertFalse(FirstRunSetup.accessPageDue(answeredThisRun = false, handsPossible = true, serviceOn = true, overlayOk = true))
+        // Skipped or continued once: not again until the app is opened afresh.
+        assertFalse(FirstRunSetup.accessPageDue(answeredThisRun = true, handsPossible = true, serviceOn = false, overlayOk = false))
+        // A phone too old for Hands is never asked.
+        assertFalse(FirstRunSetup.accessPageDue(answeredThisRun = false, handsPossible = false, serviceOn = false, overlayOk = false))
+    }
+
+    @Test
     fun `the restricted settings switch shows only where Android may refuse the accessibility toggle`() {
         // Before Android 13 there is no such gate, whatever the install.
         assertFalse(FirstRunSetup.restrictedRowShown(sdk = 32, flagged = true, installer = null))

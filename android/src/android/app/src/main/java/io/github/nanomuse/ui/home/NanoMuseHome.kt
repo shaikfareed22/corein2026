@@ -205,9 +205,24 @@ fun NanoMuseHome(
     // The flow flips when the sign-in lands (or the key is revoked); signed out with a key of
     // one's own the chat stays, the sign-in is an invitation under Settings.
     val signedIn by io.github.nanomuse.cloud.NanoMuseCloud.signedIn(context).collectAsState()
+    // Each open of the app starts on the Hands page while the accessibility service or the
+    // overlay is still not allowed; answered (allowed or skipped) once per run. Read when the
+    // answer or the setup changes, not on every frame, so the page stays up while the person
+    // is still on it with the last permission just granted.
+    var accessAnswered by remember { mutableStateOf(false) }
+    val accessDue = remember(accessAnswered, setupDone) {
+        val readiness = io.github.nanomuse.hands.Hands.readiness(context)
+        FirstRunSetup.accessPageDue(
+            answeredThisRun = accessAnswered || FirstRunSetup.accessAnswered(),
+            handsPossible = readiness.androidOk,
+            serviceOn = readiness.serviceOn,
+            overlayOk = readiness.overlayOk,
+        )
+    }
     val phase = when {
         !configLoaded || sessions == null || signedIn == null -> HomePhase.LOADING
         FirstRunSetup.needed(signedIn == true, hasProviders, sessions!!.isNotEmpty(), setupDone) -> HomePhase.SETUP
+        accessDue -> HomePhase.ACCESS
         else -> HomePhase.HOME
     }
     // Once the chat has been shown the setup is over for good: an empty main chat is a draft
@@ -537,12 +552,15 @@ fun NanoMuseHome(
                 onStart = { FirstRunSetup.markDone(context); setupDone = true },
                 onSettings = { navController.safeNavigate(Routes.SETTINGS) },
             )
+            HomePhase.ACCESS -> io.github.nanomuse.ui.onboarding.PhoneAccessScreen(
+                onDone = { FirstRunSetup.markAccessAnswered(); accessAnswered = true },
+            )
             HomePhase.HOME -> homeShell()
         }
     }
 }
 
-private enum class HomePhase { LOADING, SETUP, HOME }
+private enum class HomePhase { LOADING, SETUP, ACCESS, HOME }
 
 /** The big-face header on the four pages, with Muse's round hamburger and "•••" (sliders on the feed). */
 @Composable

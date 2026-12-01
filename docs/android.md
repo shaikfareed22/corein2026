@@ -83,7 +83,10 @@ update*) and offers the download.
    agent use the screen*, which is the Hands switch itself and comes on once accessibility and
    the overlay are both allowed. Android does not tell an app whether restricted settings were
    allowed, so that switch turns on when you come back from App info and the line under it
-   says to try Accessibility next. *Settings → Hands* keeps its row for the screen model, which opens the same
+   says to try Accessibility next. The same page comes back each time the app is opened
+   afresh while the accessibility service or *Display over other apps* is still not allowed,
+   once per run and with *Skip for now*; with both allowed it no longer appears, and Shizuku
+   and the Hands switch never bring it back. *Settings → Hands* keeps its row for the screen model, which opens the same
    picker; *More picture and clip options* at the foot of the Models page is the old *Image &
    video models* page (typing a model name, what stops without each model, re-checking which
    video models a key can use), also at `minis://settings/media`.

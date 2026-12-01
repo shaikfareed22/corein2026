@@ -128,7 +128,28 @@ object FirstRunSetup {
 
     /** Whether the Hands permission page has been answered (granted or skipped). */
     fun handsGuideSeen(context: Context): Boolean = prefs(context).getBoolean(KEY_HANDS_SEEN, false)
-    fun markHandsGuideSeen(context: Context) { prefs(context).edit().putBoolean(KEY_HANDS_SEEN, true).apply() }
+    fun markHandsGuideSeen(context: Context) {
+        prefs(context).edit().putBoolean(KEY_HANDS_SEEN, true).apply()
+        accessAnsweredThisRun = true // the first run's page is this run's ask
+    }
+
+    /**
+     * Whether the Hands page has been answered since the app's process started. Kept in memory
+     * on purpose: the page is asked again each time the app is opened afresh, never twice in
+     * one run (a rotation, a trip to Settings and back).
+     */
+    @Volatile private var accessAnsweredThisRun = false
+    fun accessAnswered(): Boolean = accessAnsweredThisRun
+    fun markAccessAnswered() { accessAnsweredThisRun = true }
+
+    /**
+     * Whether an open of the app starts on the Hands page: the phone can run Hands
+     * ([handsPossible]), the page has not been answered in this run, and the accessibility
+     * service or the right to draw over other apps is still missing. Shizuku and the Hands
+     * switch do not count: one is optional and the other is the person's own choice.
+     */
+    fun accessPageDue(answeredThisRun: Boolean, handsPossible: Boolean, serviceOn: Boolean, overlayOk: Boolean): Boolean =
+        !answeredThisRun && handsPossible && !(serviceOn && overlayOk)
 
     /** Whether the "which model answers" page has been answered (Cloud model or own key). */
     fun sourceChosen(context: Context): Boolean = prefs(context).getBoolean(KEY_SOURCE, false)
@@ -200,6 +221,26 @@ object FirstRunSetup {
 }
 
 private const val PRIVACY_URL = NanoMuseCloud.PRIVACY_URL
+
+/**
+ * The Hands page on its own, outside the first run: what the home shows when the app is opened
+ * and the accessibility service or the overlay is still not allowed
+ * ([FirstRunSetup.accessPageDue]). The same switches, *Skip for now* and *Continue*.
+ */
+@Composable
+fun PhoneAccessScreen(onDone: () -> Unit) {
+    Surface(color = MuseTones.surface, modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding(),
+        ) {
+            Spacer(Modifier.height(56.dp)) // where the first run keeps its dots and gear
+            Box(modifier = Modifier.weight(1f)) { HandsPage(onDone = onDone) }
+        }
+    }
+}
 
 @Composable
 fun FirstRunSetupScreen(
